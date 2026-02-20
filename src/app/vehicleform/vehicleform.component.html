@@ -1,0 +1,110 @@
+<div class="popup">
+  <div class="popup-content">
+    <h3>Add New Vehicle</h3>
+
+    <form [formGroup]="vehicleForm" (ngSubmit)="submit()">
+
+      <!-- VIN -->
+      <div>
+        <input type="text" placeholder="VIN" formControlName="vin">
+        <small class="error" *ngIf="isInvalid('vin')">
+          VIN is required
+        </small>
+      </div>
+
+      <!-- Registration -->
+      <div>
+        <input type="text" placeholder="Registration Number" formControlName="registrationNumber">
+        <small class="error" *ngIf="isInvalid('registrationNumber')">
+          Registration Number is required
+        </small>
+      </div>
+
+      <!-- Make -->
+      <div>
+        <input type="text" placeholder="Make" formControlName="make">
+        <small class="error" *ngIf="isInvalid('make')">
+          Make is required
+        </small>
+      </div>
+
+      <!-- Model -->
+      <div>
+        <input type="text" placeholder="Model" formControlName="model">
+        <small class="error" *ngIf="isInvalid('model')">
+          Model is required
+        </small>
+      </div>
+
+      <!-- Variant -->
+      <div>
+        <input type="text" placeholder="Variant" formControlName="variant">
+        <small class="error" *ngIf="isInvalid('variant')">
+          Variant is required
+        </small>
+      </div>
+
+      <!-- Year -->
+      <div>
+        <input type="number" placeholder="Year" formControlName="year">
+        <small class="error" *ngIf="isInvalid('year')">
+          Year is required
+        </small>
+      </div>
+
+      <!-- Odometer -->
+      <div>
+        <input type="number" placeholder="Odometer" formControlName="odometer">
+        <small class="error" *ngIf="isInvalid('odometer')">
+          Odometer is required
+        </small>
+      </div>
+
+      <!-- Fuel -->
+      <div>
+        <input type="text" placeholder="Fuel Type" formControlName="fuelType">
+        <small class="error" *ngIf="isInvalid('fuelType')">
+          Fuel Type is required
+        </small>
+      </div>
+
+      <!-- Vehicle Type -->
+      <div>
+        <input type="text" placeholder="Vehicle Type" formControlName="vehicleType">
+        <small class="error" *ngIf="isInvalid('vehicleType')">
+          Vehicle Type is required
+        </small>
+      </div>
+
+      <!-- Next Service KM -->
+      <div>
+        <input type="number" placeholder="Next Service KM" formControlName="nextServiceDueKm">
+        <small class="error" *ngIf="isInvalid('nextServiceDueKm')">
+          Next Service KM is required
+        </small>
+      </div>
+
+      <!-- Next Service Date -->
+      <div>
+        <input type="date" formControlName="nextServiceDueDate">
+        <small class="error" *ngIf="isInvalid('nextServiceDueDate')">
+          Next Service Date is required
+        </small>
+      </div>
+
+      <!-- Last Service Date -->
+      <div>
+        <input type="date" formControlName="lastServiceDate">
+        <small class="error" *ngIf="isInvalid('lastServiceDate')">
+          Last Service Date is required
+        </small>
+      </div>
+
+      <div class="button-group">
+        <button type="button" (click)="closePopup()">Cancel</button>
+        <button type="submit">Save</button>
+      </div>
+
+    </form>
+  </div>
+</div>

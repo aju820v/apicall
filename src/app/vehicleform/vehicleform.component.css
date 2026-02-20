@@ -1,0 +1,110 @@
+/* Overlay */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Modal box */
+.popup-content {
+  background: #ffffff;
+  width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+/* Title */
+.popup-content h3 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* Form Grid */
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 30px;   /* row gap / column gap */
+}
+
+/* Each field container */
+form div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Inputs */
+input {
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: 0.2s ease;
+  height: 38px;
+}
+
+input:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 4px rgba(25, 118, 210, 0.3);
+}
+
+/* Error text */
+.error {
+  color: #d32f2f;
+  font-size: 12px;
+  margin-top: 5px;
+  min-height: 14px;   /* keeps layout stable */
+}
+
+/* Red border when invalid */
+input.ng-invalid.ng-touched {
+  border-color: #d32f2f;
+}
+
+/* Button container */
+.button-group {
+  grid-column: span 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+/* Buttons */
+button {
+  padding: 8px 18px;
+  border-radius: 6px;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button[type="submit"] {
+  background-color: #1976d2;
+  color: white;
+}
+
+button[type="submit"]:hover {
+  background-color: #125aa0;
+}
+
+button[type="button"] {
+  background-color: #e0e0e0;
+}
+
+button[type="button"]:hover {
+  background-color: #c5c5c5;
+}

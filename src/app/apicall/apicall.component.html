@@ -1,0 +1,41 @@
+<div style="display:flex; justify-content: space-between; align-items:center;">
+  <h2>Vehicle List</h2>
+  <button (click)="openForm()">Add New</button>
+</div>
+
+<div *ngIf="loading">Loading...</div>
+<div *ngIf="errorMessage">{{ errorMessage }}</div>
+
+<table *ngIf="vehicles.length > 0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Registration</th>
+      <th>Make</th>
+      <th>Model</th>
+      <th>Year</th>
+      <th>Fuel</th>
+      <th>Type</th>
+      <th>Odometer</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let vehicle of vehicles">
+      <td>{{ vehicle.vehicleId }}</td>
+      <td>{{ vehicle.registrationNumber }}</td>
+      <td>{{ vehicle.make }}</td>
+      <td>{{ vehicle.model }}</td>
+      <td>{{ vehicle.year }}</td>
+      <td>{{ vehicle.fuelType }}</td>
+      <td>{{ vehicle.vehicleType }}</td>
+      <td>{{ vehicle.odometer }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Popup Form -->
+<app-vehicleform
+  *ngIf="showForm"
+  (close)="closeForm()"
+  (refresh)="refreshTable()">
+</app-vehicleform>
